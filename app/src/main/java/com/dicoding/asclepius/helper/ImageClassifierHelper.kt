@@ -75,7 +75,6 @@ class ImageClassifierHelper(
         }
     }
 
-
     interface ClassifierListener {
         fun onError(error: String)
         fun onResults(

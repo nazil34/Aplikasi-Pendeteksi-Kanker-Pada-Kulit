@@ -5,13 +5,10 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.MenuItem
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dicoding.asclepius.R
 import com.dicoding.asclepius.databinding.ActivityHistoryBinding
@@ -40,7 +37,6 @@ class HistoryActivity : AppCompatActivity() {
         historyViewModel.historyList.observe(this){
             setHistoryData(it)
         }
-
     }
 
     private fun setHistoryData(historyList: List<HistoryEntity>) {
@@ -56,7 +52,7 @@ class HistoryActivity : AppCompatActivity() {
         supportActionBar?.setDisplayShowCustomEnabled(true)
         supportActionBar?.apply {
             val textView = TextView(this@HistoryActivity).apply {
-                text = "Kembali"
+                text = context.getString(R.string.kembali)
                 textSize = 16f
                 setTypeface(typeface, Typeface.NORMAL)
                 setTextColor(ContextCompat.getColor(context, R.color.black))

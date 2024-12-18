@@ -1,10 +1,9 @@
-package com.dicoding.asclepius.view
+package com.dicoding.asclepius.view.result
 
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.dicoding.asclepius.ResultUtils
+import com.dicoding.asclepius.utils.ResultUtils
 import com.dicoding.asclepius.remote.response.ArticlesItem
 import com.dicoding.asclepius.remote.retrofit.ApiConfig
 import kotlinx.coroutines.launch

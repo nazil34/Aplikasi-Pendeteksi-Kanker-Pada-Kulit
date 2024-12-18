@@ -4,7 +4,6 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.media.Image
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -25,6 +24,7 @@ import com.dicoding.asclepius.utils.HistoryAdapter
 import com.dicoding.asclepius.utils.ViewModelFactory
 import com.dicoding.asclepius.view.history.HistoryActivity
 import com.dicoding.asclepius.view.history.HistoryViewModel
+import com.dicoding.asclepius.view.result.ResultActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.tensorflow.lite.task.vision.classifier.Classifications
@@ -64,6 +64,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        supportActionBar?.hide()
+
         if (!allPermissionsGranted()) {
             requestPermissionLauncher.launch(REQUIRED_PERMISSION)
         }
@@ -74,7 +76,7 @@ class MainActivity : AppCompatActivity() {
             analyzeButton.setOnClickListener {
                 currentImageUri?.let{
                     analyzeImage(it)
-                }?: showToast("No image selected")
+                }?: showToast(getString(R.string.no_image_selected))
             }
 
         }
@@ -94,15 +96,12 @@ class MainActivity : AppCompatActivity() {
         binding.rvHistory.layoutManager = layoutManager
 
         historyViewModel.historyListLimit_3.observe(this) { historyList ->
-            Log.d("HistoryObserver", "Received history data: $historyList")
             if (historyList.isNullOrEmpty()) {
-                Log.d("HistoryObserver", "No history data, showing empty view")
                 binding.iconHistoryEmpty.visibility = android.view.View.VISIBLE
                 binding.textHistoryEmpty.visibility = android.view.View.VISIBLE
                 binding.rvHistory.visibility = android.view.View.GONE
                 binding.seeAll.visibility = android.view.View.GONE
             } else {
-                Log.d("HistoryObserver", "History data available, showing recycler view")
                 binding.iconHistoryEmpty.visibility = android.view.View.GONE
                 binding.textHistoryEmpty.visibility = android.view.View.GONE
                 binding.rvHistory.visibility = android.view.View.VISIBLE

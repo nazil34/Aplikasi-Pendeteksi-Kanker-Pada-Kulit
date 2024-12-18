@@ -34,7 +34,7 @@
                 android:background="@color/shimmerColor"
                 android:ellipsize="end"
                 android:lines="4"
-                android:text="Tesla-Tata Electronics discreet pact boosts India\'s semiconductor ambitions as EV giant eyes local production: Report"
+                android:text="@string/dummy_text"
                 android:textColor="@color/shimmerColor"
                 android:textSize="20sp"
                 android:textStyle="bold"

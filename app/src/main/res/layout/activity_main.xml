@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:id="@+id/activity_main"
     android:layout_height="match_parent"
+    android:background="@color/white"
     android:padding="16dp"
     tools:context=".view.MainActivity">
 
@@ -13,40 +14,66 @@
         android:layout_height="wrap_content">
 
         <ImageView
-            android:id="@+id/previewImageView"
-            android:layout_width="296dp"
-            android:layout_height="231dp"
+            android:id="@+id/logo"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
             android:layout_marginStart="8dp"
-            android:layout_marginTop="100dp"
+            android:layout_marginTop="20dp"
             android:layout_marginEnd="8dp"
             android:contentDescription="@string/picture"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_place_holder" />
+            app:srcCompat="@drawable/asclepius" />
+
+        <ImageView
+            android:id="@+id/previewImageView"
+            android:layout_width="wrap_content"
+            android:layout_height="160dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="38dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/picture"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/logo"
+            app:srcCompat="@drawable/logo" />
 
         <LinearLayout
             android:id="@+id/layout_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:layout_marginTop="22dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/previewImageView" >
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/galleryButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                app:icon="@drawable/outline_image"
+                app:iconSize="24dp"
+                android:textSize="20sp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                app:cornerRadius="12dp"
+                app:iconGravity="textStart"
                 android:text="@string/pilih_dari_galeri"/>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/analyzeButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                app:icon="@drawable/ic_process"
+                app:iconSize="24dp"
+                android:textSize="20sp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                app:cornerRadius="12dp"
+                app:iconGravity="textStart"
                 android:backgroundTint="#AA11BF"
                 android:text="@string/lihat_hasil_analisis"
                 android:visibility="gone"
@@ -57,7 +84,7 @@
             android:id="@+id/text_history"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="22dp"
             android:text="@string/riwayat_pemindaian_terbaru"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -76,6 +103,7 @@
                 android:id="@+id/icon_history_empty"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
+                android:backgroundTint="@color/puprle"
                 android:background="@drawable/baseline_history_24"
                 android:layout_gravity="center"
                 android:visibility="gone"/>
@@ -92,14 +120,16 @@
                 android:id="@+id/rv_history"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"/>
+                tools:listitem="@layout/history_card"
+                android:visibility="visible"/>
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/see_all"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/lihat_semua_riwayat"
-                android:visibility="gone"
+                android:visibility="visible"
+                app:chipStrokeColor="@color/puprle"
                 app:chipCornerRadius="8dp" />
 
         </LinearLayout>

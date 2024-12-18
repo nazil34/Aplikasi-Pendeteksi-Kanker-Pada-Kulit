@@ -1,4 +1,4 @@
-package com.dicoding.asclepius
+package com.dicoding.asclepius.utils
 
 import android.app.Application
 import com.dicoding.asclepius.local.HistoryDatabase

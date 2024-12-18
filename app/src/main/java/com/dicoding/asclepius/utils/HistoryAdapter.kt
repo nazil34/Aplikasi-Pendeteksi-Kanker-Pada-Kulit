@@ -8,8 +8,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.dicoding.asclepius.databinding.HistoryCardBinding
 import com.dicoding.asclepius.local.HistoryEntity
-import com.dicoding.asclepius.utils.ArticleAdapter.Companion.DIFF_CALLBACK
-import com.dicoding.asclepius.view.ResultActivity
+import com.dicoding.asclepius.view.result.ResultActivity
 
 class HistoryAdapter: ListAdapter<HistoryEntity, HistoryAdapter.MyViewHolder>(DIFF_CALLBACK) {
 

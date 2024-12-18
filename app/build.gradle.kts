@@ -63,7 +63,6 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
 
-
     //u crop
     implementation("com.github.yalantis:ucrop:2.2.10")
 

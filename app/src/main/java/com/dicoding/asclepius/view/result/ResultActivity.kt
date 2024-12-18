@@ -1,4 +1,4 @@
-package com.dicoding.asclepius.view
+package com.dicoding.asclepius.view.result
 
 import android.graphics.Typeface
 import android.net.Uri
@@ -14,7 +14,7 @@ import androidx.appcompat.app.ActionBar
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dicoding.asclepius.R
-import com.dicoding.asclepius.ResultUtils
+import com.dicoding.asclepius.utils.ResultUtils
 import com.dicoding.asclepius.databinding.ActivityResultBinding
 import com.dicoding.asclepius.remote.response.ArticlesItem
 import com.dicoding.asclepius.utils.ArticleAdapter
@@ -33,15 +33,13 @@ class ResultActivity : AppCompatActivity() {
 
         val image = Uri.parse(intent.getStringExtra("image"))
         val result = intent.getStringExtra("result")
-
+        
         image?.let {
             binding.resultImage.setImageURI(it)
         }
-
         result?.let{
             binding.resultText.text = it
         }
-
         val layoutManager = LinearLayoutManager(this)
         binding.rvArticles.layoutManager = layoutManager
 
@@ -79,7 +77,7 @@ class ResultActivity : AppCompatActivity() {
         supportActionBar?.setDisplayShowCustomEnabled(true)
         supportActionBar?.apply {
             val textView = TextView(this@ResultActivity).apply {
-                text = "Kembali"
+                text = context.getString(R.string.kembali)
                 textSize = 16f
                 setTypeface(typeface, Typeface.NORMAL)
                 setTextColor(ContextCompat.getColor(context, R.color.black))
@@ -108,5 +106,4 @@ class ResultActivity : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
-
 }

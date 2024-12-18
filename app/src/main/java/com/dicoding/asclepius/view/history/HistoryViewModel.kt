@@ -4,7 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.dicoding.asclepius.HistoryRepository
+import com.dicoding.asclepius.utils.HistoryRepository
 import com.dicoding.asclepius.local.HistoryEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -20,7 +20,6 @@ class HistoryViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             historyList.value = getHistory()
         }
-
         viewModelScope.launch {
             historyListLimit_3.value = getHistoryLimit()
         }

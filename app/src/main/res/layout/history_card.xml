@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_gravity="center"
-    app:strokeColor="@color/shimmerColor"
-    app:cardCornerRadius="0dp"
+    app:strokeColor="@color/puprle"
+    app:cardCornerRadius="12dp"
+    app:cardBackgroundColor="@color/white"
     android:layout_marginBottom="8dp"
-    app:strokeWidth="2dp">
+    android:background="@color/white"
+    app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -18,17 +19,38 @@
         android:paddingEnd="20dp"
         android:paddingBottom="14dp">
 
+        <View
+            android:id="@+id/chart"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:backgroundTint="@color/puprle"
+            android:background="@drawable/outline_chart"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:id="@+id/hasil_analisis"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/cancer"
             android:textColor="@color/red"
+            android:layout_marginStart="10dp"
             android:textSize="16sp"
-            android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/chart"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/time"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:background="@drawable/ic_time"
+            android:backgroundTint="#828970"
+            android:layout_marginEnd="4dp"
+            app:layout_constraintBottom_toBottomOf="@+id/date"
+            app:layout_constraintEnd_toStartOf="@id/date"
+            app:layout_constraintTop_toTopOf="@+id/date" />
 
         <TextView
             android:id="@+id/date"
