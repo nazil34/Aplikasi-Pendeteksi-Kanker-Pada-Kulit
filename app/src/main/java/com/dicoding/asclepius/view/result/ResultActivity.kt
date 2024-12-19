@@ -54,6 +54,19 @@ class ResultActivity : AppCompatActivity() {
                 }
             }
         }
+
+        resultViewModel.isLoading.observe(this){
+            isLoading ->
+            if (isLoading){
+                binding.shimerResult.visibility = View.VISIBLE
+                binding.resultText.visibility = View.GONE
+                binding.rvArticles.visibility = View.GONE
+            }else{
+                binding.shimerResult.visibility = View.GONE
+                binding.resultText.visibility = View.VISIBLE
+                binding.rvArticles.visibility = View.VISIBLE
+            }
+        }
     }
 
     private fun setArticlesData(article:List<ArticlesItem>)  {

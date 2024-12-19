@@ -34,6 +34,7 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private val mainViewModel: MainViewModel by viewModels()
 
     private var currentImageUri: Uri? = null
     private val historyViewModel: HistoryViewModel by viewModels {
@@ -65,6 +66,26 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         supportActionBar?.hide()
+
+        mainViewModel.imageUri.observe(this){ uri->
+            if(uri != null){
+                currentImageUri = uri
+                showImage()
+            }
+        }
+
+        mainViewModel.isLoading.observe(this) { isLoading ->
+            if (isLoading) {
+                binding.progressBar.visibility = android.view.View.VISIBLE
+                binding.analyzeButton.isEnabled = false
+                binding.previewImageView.visibility = android.view.View.INVISIBLE
+            } else {
+                binding.progressBar.visibility = android.view.View.GONE
+                binding.analyzeButton.isEnabled = true
+                binding.previewImageView.visibility = android.view.View.VISIBLE
+            }
+        }
+
 
         if (!allPermissionsGranted()) {
             requestPermissionLauncher.launch(REQUIRED_PERMISSION)
@@ -125,8 +146,6 @@ class MainActivity : AppCompatActivity() {
                 .withAspectRatio(16f, 9f)
                 .withMaxResultSize(2000, 2000)
                 .start(this)
-        } else {
-            Log.d("Photo Picker", "No media selected")
         }
     }
 
@@ -141,8 +160,9 @@ class MainActivity : AppCompatActivity() {
 
         if(resultCode == RESULT_OK && requestCode == UCrop.REQUEST_CROP){
             val resultUri = UCrop.getOutput(data!!)
-            currentImageUri = resultUri
-            showImage()
+            if (resultUri != null) {
+                mainViewModel.setImageUri(resultUri)
+            }
         } else if(resultCode == UCrop.RESULT_ERROR) {
             val cropError = UCrop.getError(data!!)
             showToast(cropError.toString())

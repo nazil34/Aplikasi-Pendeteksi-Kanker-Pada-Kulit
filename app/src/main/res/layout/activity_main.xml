@@ -26,9 +26,20 @@
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/asclepius" />
 
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/previewImageView"
+            app:layout_constraintEnd_toEndOf="@+id/previewImageView"
+            app:layout_constraintStart_toStartOf="@+id/previewImageView"
+            app:layout_constraintTop_toTopOf="@+id/previewImageView" />
+
         <ImageView
             android:id="@+id/previewImageView"
-            android:layout_width="wrap_content"
+            android:layout_width="280dp"
             android:layout_height="160dp"
             android:layout_marginStart="8dp"
             android:layout_marginTop="38dp"
@@ -55,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:icon="@drawable/outline_image"
-                app:iconSize="24dp"
+                app:iconSize="32dp"
                 android:textSize="20sp"
                 android:paddingTop="16dp"
                 android:paddingBottom="16dp"
@@ -68,7 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:icon="@drawable/ic_process"
-                app:iconSize="24dp"
+                app:iconSize="34dp"
                 android:textSize="20sp"
                 android:paddingTop="16dp"
                 android:paddingBottom="16dp"
@@ -103,6 +114,7 @@
                 android:id="@+id/icon_history_empty"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
+                android:layout_marginTop="12dp"
                 android:backgroundTint="@color/puprle"
                 android:background="@drawable/baseline_history_24"
                 android:layout_gravity="center"
@@ -114,6 +126,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/belum_ada_pemindaian"
                 android:layout_gravity="center"
+                android:layout_marginTop="8dp"
                 android:visibility="gone"/>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -121,14 +134,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 tools:listitem="@layout/history_card"
-                android:visibility="visible"/>
+                android:visibility="gone"/>
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/see_all"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/lihat_semua_riwayat"
-                android:visibility="visible"
+                android:visibility="gone"
                 app:chipStrokeColor="@color/puprle"
                 app:chipCornerRadius="8dp" />
 

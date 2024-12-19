@@ -34,6 +34,16 @@ class HistoryActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.rvHistory.layoutManager = layoutManager
 
+        historyViewModel.isLoading.observe(this) { isLoading ->
+            if (isLoading) {
+                binding.progressBar .visibility = android.view.View.VISIBLE
+                binding.rvHistory.visibility = android.view.View.GONE
+            } else {
+                binding.progressBar.visibility = android.view.View.GONE
+                binding.rvHistory.visibility = android.view.View.VISIBLE
+            }
+        }
+
         historyViewModel.historyList.observe(this){
             setHistoryData(it)
         }
